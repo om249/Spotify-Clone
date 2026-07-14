@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="spotify_clone.css">
+
+
+
+</head>
+
+<body>
+    <nav>
+        <!-- Spotify Logo -->
+        <img class="spotify"
+            src="https://storage.googleapis.com/pr-newsroom-wp/1/2023/05/Spotify_Primary_Logo_RGB_White.png"
+            alt="Spotify Logo">
+
+        <!-- Navigation Links -->
+        <div class="bar">
+            <img class="home"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy-Uu6vAi_nG_ysrLysm_imVMQEkZ9c8f74A&s"
+                alt="Home">
+            <!-- Search Bar Styling -->
+            <div class="search-container">
+                <input type="text" class="search" placeholder="What do you want to play?">
+                <img class="search-icon"
+                    src="data:image/png;base64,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"
+                    alt="">
+                </svg>
+                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24" class="Svg-sc-ytk21e-0"
+                    style="width: 35px;
+                height: 35px;
+                position: relative;
+                left: 95%;
+                bottom: 40px; 
+                border-left:2px solid white">
+                    <path d="M15 15.5c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"></path>
+                    <path
+                        d="M1.513 9.37A1 1 0 0 1 2.291 9h19.418a1 1 0 0 1 .979 1.208l-2.339 11a1 1 0 0 1-.978.792H4.63a1 1 0 0 1-.978-.792l-2.339-11a1 1 0 0 1 .201-.837zM3.525 11l1.913 9h13.123l1.913-9H3.525zM4 2a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v4h-2V3H6v3H4V2z">
+                    </path>
+                </svg>
+            </div>
+                   <button type="button" class="button1">  
+                    <img class="install_app" src="data:image/png;base64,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" alt="">
+                    Install app</button>
+            <button class="button2"> <a href="#" style="text-decoration: none;">Sign Up</a></button>
+            <button class="button3">Log in</button>
+        </div>
+    </nav>
+    <main>
+        <div class="box1">
+            <p id="lib">Your Library</p>
+            <p id="lib1">+</p>
+            <div id="square">
+                <div class="part1">
+                    <h3 style=" margin-left:10px;">Create your first playlist</h3>
+                    <h5 style="margin-top: -10px; margin-bottom: 10px; margin-left: 10px">It's easy, we'll help you</h5>
+                    <button class="Cre_Play" type="button" style="margin-left: 10px; margin-top:10px">Create
+                        playlist</button>
+                </div>
+                <div class="part2">
+                    <h3 style=" margin-left:10px;">Let's find some podcasts to follow</h3>
+                    <h5 style="margin-top: -10px ; margin-bottom: 10px; margin-left:10px;">We'll keep your update on new
+                        episodes</h5>
+                    <button class="Brw_Pod" type="button" style="margin-left: 10px; margin-top:10px;">Browse
+                        Podcasts</button>
+                </div>
+            </div>
+
+            <div class="xyz">
+                <div class="xyz1">
+                    <span>legal</span>
+                    <span>Safety&Privacy Centery</span>
+                    <span>Privacy Policy</span>
+                    <span class="cookies">Cookies</span>
+                </div>
+                <div class="xyz2">
+                    <span>AboutAds</span>
+                    <span>Accessibility</span>
+                </div>
+                <div class="xyz3">
+                    <span style="color: white;">Cookies</span>
+                </div>
+
+            </div>
+            <button type="button" class="earth_btn">
+                <span class="earth_sym"><svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 16 16"
+                        class="earth">
+                        <path
+                            d="M8.152 16H8a8 8 0 1 1 .152 0zm-.41-14.202c-.226.273-.463.713-.677 1.323-.369 1.055-.626 2.496-.687 4.129h3.547c-.06-1.633-.318-3.074-.687-4.129-.213-.61-.45-1.05-.676-1.323-.194-.235-.326-.285-.385-.296h-.044c-.055.007-.19.052-.391.296zM4.877 7.25c.062-1.771.34-3.386.773-4.624.099-.284.208-.554.329-.806a6.507 6.507 0 0 0-4.436 5.43h3.334zm-3.334 1.5a6.507 6.507 0 0 0 4.436 5.43 7.974 7.974 0 0 1-.33-.806c-.433-1.238-.71-2.853-.772-4.624H1.543zm4.835 0c.061 1.633.318 3.074.687 4.129.214.61.451 1.05.677 1.323.202.244.336.29.391.297l.044-.001c.06-.01.19-.061.385-.296.226-.273.463-.713.676-1.323.37-1.055.626-2.496.687-4.129H6.378zm5.048 0c-.061 1.771-.339 3.386-.772 4.624-.082.235-.171.46-.268.674a6.506 6.506 0 0 0 4.071-5.298h-3.03zm3.031-1.5a6.507 6.507 0 0 0-4.071-5.298c.097.214.186.44.268.674.433 1.238.711 2.853.772 4.624h3.031z">
+                        </path>
+                    </svg></span>English</button>
+        </div>
+        <div class="parent">
+            <div class="box2">
+                <h2 style="margin: 15px; ">Popular artists</h2> </span>
+                <div class="circle">
+                    <div class="cir_box1" style="margin-left: 12px;">
+                        <div class="circle1">
+                            <div class="svg_cir1">
+
+
+                                <svg id="interactiveSVG" data-encore-id="icon" role="img" aria-hidden="true"
+                                    viewBox="0 0 24 24" class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+
+
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Pritam</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div>
+                    </div>
+
+
+
+                    <div class="cir_box2">
+                        <div class="circle2">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Arjit Singh</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div>
+                    </div>
+                    <div class="cir_box3">
+                        <div class="circle3">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Sachin-Jigar</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div>
+                    </div>
+                    <div class="cir_box4">
+                        <div class="circle4">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">A.R. Rahman</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div>
+                    </div>
+                    <div class="cir_box5">
+                        <div class="circle5">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Vishal-Shekhar</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div>
+                    </div>
+                    <div class="cir_box6">
+                        <div class="circle6">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Atif Aslam</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div>
+                    </div>
+                </div>
+                <h2 style="margin: 15px; margin-top: 30px;">Popular albums and singles</h2> </span>
+
+                <div class="PAS">
+                    <div class="sqr_box1" style="margin-left: 12px;">
+                        <div class="square1">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Glory</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Yo Yo Honey Singh</div>
+                    </div>
+                    <div class="sqr_box2">
+                        <div class="square2">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Aashiqui 2</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Mithonn,Ankit Tiwari, Jeet Gannguli
+                        </div>
+                    </div>
+                    <div class="sqr_box3">
+                        <div class="square3">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Yeh Jawaani Hai Deewani
+                        </div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Priam</div>
+                    </div>
+                    <div class="sqr_box4">
+                        <div class="square4">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Who(Remix)</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Jimin</div>
+                    </div>
+                    <div class="sqr_box5">
+                        <div class="square5">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Making Memories</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Karan Aujla,lkky</div>
+                    </div>
+                    <div class="sqr_box6">
+                        <div class="square6">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Jo Tum Mere Ho</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Anuv Jain</div>
+                    </div>
+
+                </div>
+
+                <h2 style="margin: 15px; margin-top: 30px;">Popular radio</h2> </span>
+
+                <div class="PR">
+                    <div class="sqr_box7" style="margin-left: 12px;">
+                        <div class="square7">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px;  margin-bottom:5px; margin-top: 10px;">With Sachin-Jigar,
+                            Vishal-Shekhar,Amit...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Vishal-Shekhar,Amit...</div> -->
+                    </div>
+                    <div class="sqr_box8">
+                        <div class="square8">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">With A.R. Rahman,
+                            Vishal-Shekhar,Atif...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box9">
+                        <div class="square9">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">With Karan Aujla, Badshah,
+                            AP Dhillon...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box10">
+                        <div class="square10">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">With Sachet Tandon,
+                            Sachin-Jigar,Atif...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box11">
+                        <div class="square11">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">With Pritam, Mohit
+                            Chauhan,Armaan...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box12">
+                        <div class="square12">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">With Harris Jayaraj,
+                            Anirudh Ravichander...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+
+                </div>
+                <h2 style="margin: 15px; margin-top: 30px;">Featured Charts</h2> </span>
+
+                <div class="FC">
+                    <div class="sqr_box12" style="margin-left: 12px;">
+                        <div class="square13">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Your weekly update of the
+                            most played...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box14">
+                        <div class="square14">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Your weekly update of the
+                            most played...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box15">
+                        <div class="square15">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Your daily update of the
+                            most played...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box16">
+                        <div class="square16">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Your daily update of the
+                            most played...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box17">
+                        <div class="square17">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Your daily update of the
+                            most viral tracks...</div>
+                        <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div>
+                    </div>
+                    <div class="sqr_box18">
+                        <div class="square18">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Your daily update of the
+                            most viral tracks...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+
+                </div>
+                <h2 style="margin: 15px; margin-top: 30px;">India's Best</h2> </span>
+
+                <div class="IB">
+                    <div class="sqr_box19" style="margin-left: 12px;">
+                        <div class="square19">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Hottest tracks from your
+                            favourite I-Pop...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box20">
+                        <div class="square20">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px ; margin-top: 10px;">Bollywood Central, Jab
+                            baje toh seedha...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box21">
+                        <div class="square21">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Ultimate 101 Punjabi Hits
+                            with Kran Aujla</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box22">
+                        <div class="square22">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Finest collection of Tamil
+                            Music from the...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box23">
+                        <div class="square23">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">The finest set of Telgu
+                            music from th...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+                    <div class="sqr_box24">
+                        <div class="square24">
+                            <div class="svg_cir1">
+                                <svg data-encore-id="icon" role="img" aria-hidden="true" viewBox="0 0 24 24"
+                                    class="svg1">
+                                    <path
+                                        d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-left: 10px; margin-bottom:5px; margin-top: 10px;">Finest collection of Tamil
+                            Music from the...</div>
+                        <!-- <div style="margin-left:10px; font-size: 15px; color: gray;">Artist</div> -->
+                    </div>
+
+                </div>
+
+                <div class="abv_ftr">
+                    <div class="abv_ftr1">
+                        <div style="margin-bottom: 10px; color: white;">
+                            <ul>Company</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>About</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Jobs</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>For the Record</ul>
+                        </div>
+                    </div>
+                    <div class="abv_ftr2">
+                        <div style="margin-bottom: 10px; color: white;">
+                            <ul>Communities</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>For Artists</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Developers</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Advertising</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Investors</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Vendors</ul>
+                        </div>
+                    </div>
+                    <div class="abv_ftr3">
+                        <div style="margin-bottom: 10px; color: white;">
+                            <ul>Useful links</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Support</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Free Mobile App</ul>
+                        </div>
+                    </div>
+                    <div class="abv_ftr4">
+                        <div style="margin-bottom: 10px; color: white;">
+                            <ul>Spotify Plans</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Premium Individual</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Premium Duo</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Premium Family</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Premium Student</ul>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <ul>Spotify Free</ul>
+                        </div>
+                    </div>
+
+                    <div class="logo">
+                        <div class="insta_logo"><a href="https://www.instagram.com/spotify/">
+                                <img id="insta_logo"
+                                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAdVBMVEUAAAD////l5eX09PTp6enw8PC3t7eNjY2ioqJra2vc3NxDQ0MrKyv29vbg4OClpaXFxcVaWlqHh4fLy8t9fX2+vr7X19caGhozMzNfX184ODicnJzR0dFOTk6jo6MiIiJxcXFJSUmUlJQ+Pj6wsLASEhIeHh6n4yj5AAAHSklEQVR4nO2dbUPyOgyGETY2EEFAEEQewJfz/3/iUXkR6J1ua7Nmllwfxa27tzVtkyxttRRFURRFURRFURRFURRFURRFUeJhneXd6TBJO3ykyXDazbO1tLRW6yWbde7qpDPLXuTkjUftWtUdGX6MJeR9ZmHk7Umyz8D6Bt2A8vZ0NwH1LcLr+9G4CCUwF9H3TR5E3zIRE/jVH5f1C5R5QX/p1qxvJ/kA96S7OgU+Scv74ak+gXIm5pJRXQJn0spOzOoR+Cit64zH2AXWIrE5r+ge9he1KUbmF+b5TTOGiUtYB41diQbTpM1HkpZo8Z5Rob29tDvhbOzI/aRrbzfha8s2F01Wdc6idivbNJFtjrqk25hvuRoh6c3p5rlWGuRt7PSYWrDTI51dTO/pP+r8tU0PDUbUJbAMGQvi5A8hHWDjB+IqOBwbhJnph3QMtVqbPr4MBmMzwGd+9T9zRab4QvxvNH6E4QW2Wq/1PMRP/IpyXHExvXzaf3w7BS/wi+rrKs7QSR+C9MHtcZSaH2ZMG2huMs9m4FgYxIrOTBVjdDFtv2bgOYOMg5cL7oNEOC763W90yg7D9Rdy3TsOLyqaivvdcBRfCjFV+++6y833f++B6xn6NPQCTjjnUFCEaeAOFhXZU58QKrKkWwYBhZhj39v+hy24oolHQ8D9xLjstGD2jqNzDRh3H6cUWLas3M/2vFgve9vecr14LvpP06IcO8fKvKTU/ZJa4JVwWtEPlqvH/vnt6nzNVZYD+gDzSU0Pv+zANblc0p41y/0ar/p47fPQX1FjmWlQTitBMGC4J6UAQ1N1orsZFXixRvBJmqvu0xgFlgLuEzfgBq5mt2w+lhNzMMC+X//Tr4GbmGdwX+mD2/Ve4fCnsvkobdO5e9309vTLvXm8+woKLDrLH9yrkm/TNp7jpa05HxDMo6fXB5dm6K5wgNerNK9X/fHzXOLFiGce6z5vM212WVMKl5UFXNuLj+MPD5e/mKbLfRbieq7KD3DP9WN8z/tJ2n7NruYH7vfdxJzSlFpukq6/IoCDEsx+zP7tvp5zU/jmqO+btxLnF1f4YRxUhY/mK/QN9xcH6IUVEn7bChQObrIKORI2ip6iqEK/PnikoC9KKvSxoufYLaqgQuhcdcLqApVTOCgY6Dvt2SqbTCbZatYu+IThwbL8F1RonaoN8/H59OR5nINp/S+22JaYQttku4uyUe5tKR6WZbuUQiKS+g3tdifj83d39HsqpZB8R19tofYFOUOg31MhhSig8ENR9hmZMUeGR4QUEi6LpDim8EKk61RoKoRC4kmUi+IQDjnq6csoxI+wrIcId8bybQVQiHth+TgcfopETxRRCK+win8I9kXiDkkoxGNhlcAlCsVSY6KEQjhwV0tShqYKTxUkFKLgS9WsKWRtsJdQQCFcNVVNGoRvOlxFCSgEYVmHFBD0qsOAs4BClB/h0Bo4C8yfC68QrXxd4l1gMQVXwuEVokR3l68TQGAQpqqHVwi6oVu4C6z6kU8qvELgI3ULO4OUeeQ7Da8QGBq3dEHwuiNTE16haWg6bnm7z2Z76NqDK3w277xrUitYgzUhfgi+x3BNNANpdGBqFFwhSJxyzX0DVhmkOwVXCOyDa44ScLmCATG4QrC+d034BOlOYJ0fXCHIaWVUuDX/S59hFbQf/hC/LY1/PIx/TgP+q1OUqY5p6rz0BtYW8a8PQY5JZGv8+P008fva4veXMvm8UU5cU3zeLHELWLqhKXGL+GNPNxA/jD8GHH8c/wZyMeLPp7mBnKj489ro3MQiv9ufyU2k80unkeSXuuUIW77PaF6OcPx53oW5+suLXP3lv7+Xq38D31vE/82M2/fNCHvcQ79dq1Vh/N8f3sA3pDfwHfANfMvtZ1HLRI/lFbLWVKhZoXBdDALOuhiytU0oOGubSNanoTGPda9P41VjaOlXY4jGPNq9xhBYwFUJDPrUiaJhrRPlXetr6VrrywLo4u61vuTqtVlgrddWe8293CFpg7XmHmPdxLdqdRNpduCaXM5zQKr2pQVgG3xqX4rVL6Vhrl8qVoOWhLsGrVgdYRLuOsJo3hakFjQFey1ouXreBPz1vOVqskNgSoTntshwaimyPW+rnrr6knsjGNSzN4Lo/hZX1LO/Rfx7lLQ28LwCEgmnAUOHacheQUS4sYR/tZD493uiN3eMZc8uy75raaB910g3AddCx7J3Xn/L1AaNra47W0cR3P8wD7L/odQellm4PSzhpxCGzj+9D2n8e8k2cT9gD5cYJvo9nW9gX+5mSaxFYJNe1Bpe0T1NMTfMm46f04xBg3mYuOTeNokKQ1LH/Okc2xw1BIxzUYqx5GNMuHbitoO+qAxDjSbmkgVPHmlVPlhcFiXZhO+O3dBu6M+sSr6ML+3M2/Hrwnpk/aKAjeFIKlDyxctkVmat6k46m4TsfQTrLO9Oh0na4SNNhtNunnkGzhRFURRFURRFURRFURRFURRFURrF/4mVcwFk28hOAAAAAElFTkSuQmCC"
+                                    alt="">
+                            </a> </div>
+                        <div class="twitter_logo"><a href="https://x.com/spotify?mx=2">
+                                <img id="twitter_logo"
+                                    src="data:image/png;base64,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"
+                                    alt="">
+                            </a>
+                        </div>
+                        <div class="facebook_logo"><a href="https://www.facebook.com/Spotify">
+                                <img id="facebook_logo"
+                                    src="data:image/png;base64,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"
+                                    alt="">
+                            </a></div>
+                    </div>
+
+                </div>
+
+
+
+                <div class="bdr">
+                </div>
+
+                <div style="margin: 25px; margin-top: 35px; margin-bottom:75px; font-size: 15px; color: #d1cbcbe6;">
+                    &copy; 2025 spotify AB</div>
+            </div>
+
+        </div>
+
+
+        <div class="box3">
+            <audio id="audioPlayer" controls style="display:none;">
+                <source src="C:\Users\omkar\Music\Astronaut-In-The-Ocean(PagalNew.Com.Se).mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <h5 style="color:whitesmoke; margin-top:10px; margin-left: 15px;">Preview of Spotify</h5>
+            <p style="color:whitesmoke; margin-top:-20px; margin-left:15px ;">Sign up to get unlimited songs and
+                podcasts with occasional ads. No credit card needed.</p>
+            <div> <button class="Sign_up_free">Sign up free</button></div>
+        </div>
+
+    </main>
+</body>
+
+</html>
